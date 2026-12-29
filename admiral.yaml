@@ -1,0 +1,4 @@
+board: x86 # or rpi for a Raspberry Pi 3, 4 or 5; `admrl build boards` lists all
+format: img
+telemetry: off
+compose: docker-compose.yml

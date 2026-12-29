@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3a2d">
+<title>Light switch</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 20 11 6h10l7 14z' fill='%231f5b3f'/><circle cx='16' cy='23' r='6' fill='%23ffe9ae'/></svg>">
+<body>
+<main class="wall">
+  <div>
+    <h1 id="motion">Light switch</h1>
+  </div>
+  <button class="dolly" id="dolly" aria-label="Press the light switch">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" fill="#d9a441"/><circle cx="100" cy="100" r="86" fill="none" stroke="#8f6720" stroke-width="2.5"/>
+      <circle cx="30" cy="100" r="6" fill="#8f6720"/><path d="M26 100h8" stroke="#4d360c" stroke-width="2"/><circle cx="170" cy="100" r="6" fill="#8f6720"/><path d="M170 96v8" stroke="#4d360c" stroke-width="2"/>
+      <circle cx="100" cy="100" r="38" fill="#b9852c"/><circle cx="100" cy="100" r="28" fill="#5d4210"/>
+      <g class="lever"><path d="M90 100h20l9 46a19 19 0 1 1-38 0z" fill="#f6d78c" stroke="#8f6720" stroke-width="2.5"/><path d="M93 134c-3 10-2 17 2 22" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    </svg>
+  </button>
+  <p id="news" role="status">Looking for the House.</p>
+  <div class="quote" id="quote"></div>
+</main>
+<script type="module">
+  import { follow, press, news, wants, set } from "./house.js";
+  const $ = (id) => document.getElementById(id);
+  let view, complaint, said;
+  function render(v) {
+    if (!v) return set($("news"), news(null));
+    view = v;
+    const m = v.state.motion;
+    document.body.classList.toggle("lit", v.state.lamp);
+    set($("motion"), m ? wants(m.on) : `The lamp is ${v.state.lamp ? "on" : "off"}.`);
+    set($("news"), complaint ?? (m ? `${news(v)} Press again to add your name.` : news(v)));
+    const last = m && v.minutes.findLast((r) => r.kind === "speech" && r.motion === m.id);
+    if (last?.text === said) return;
+    said = last?.text;
+    $("quote").replaceChildren();
+    if (last) {
+      const box = document.createElement("div"), who = document.createElement("b");
+      who.textContent = v.members[last.seat].name;
+      box.append(who, last.text);
+      $("quote").append(box);
+    }
+  }
+  $("dolly").addEventListener("click", async () => {
+    // The lever springs back: a press only asks. It stays over when the House agrees.
+    $("dolly").classList.add("flick");
+    navigator.vibrate?.(12);
+    setTimeout(() => $("dolly").classList.remove("flick"), 170);
+    complaint = await press();
+    if (complaint) { set($("news"), complaint); setTimeout(() => { complaint = null; if (view) render(view); }, 4000); }
+  });
+  follow(render);
+</script>
+</body>
+</html>

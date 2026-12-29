@@ -1,0 +1,23 @@
+# The same file runs on every device. Put it on 3 (or 5) devices in one network.
+services:
+  member:
+    image: ghcr.io/https-shubhamsahu/lamp-parliament:1.0.0
+    network_mode: host # members find each other by broadcast
+    restart: always
+    environment:
+      SEATS: "3" # or 5
+      TZ: Asia/Kolkata # the Member for Sleep keeps local hours
+    volumes:
+      - papers:/data
+    healthcheck:
+      test: ["CMD", "/lamp-parliament", "health"]
+      interval: 5s
+      timeout: 4s
+      retries: 3
+      start_period: 5s
+    mem_limit: 64m
+    x-admrl:
+      tty: true # draw this device's member on its monitor
+
+volumes:
+  papers:

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The lamp</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 20 11 6h10l7 14z' fill='%231f5b3f'/><circle cx='16' cy='23' r='6' fill='%23ffe9ae'/></svg>">
+<body>
+<button class="only" id="lamp">Tap to fill the screen and keep it awake</button>
+<script type="module">
+  import { follow, set } from "./house.js";
+  const lamp = document.getElementById("lamp");
+  let lock;
+  const wake = async () => { try { lock = await navigator.wakeLock?.request("screen"); } catch { /* needs https on some browsers; the lamp works without it */ } };
+  lamp.addEventListener("click", () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    wake();
+    set(lamp, "");
+    lamp.setAttribute("aria-label", "The lamp. Tap to leave full screen.");
+  });
+  document.addEventListener("visibilitychange", () => { if (lock && !document.hidden) wake(); });
+  follow((v) => { if (v) document.body.classList.toggle("lit", v.state.lamp); }); // without news the lamp stays as it was
+</script>
+</body>
+</html>

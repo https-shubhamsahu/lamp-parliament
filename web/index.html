@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamp Parliament</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 20 11 6h10l7 14z' fill='%231f5b3f'/><circle cx='16' cy='23' r='6' fill='%23ffe9ae'/></svg>">
+<body>
+<main class="chamber">
+  <section class="room">
+    <div class="glow"></div>
+    <header class="order">
+      <h1 id="motion">Lamp Parliament</h1>
+      <p id="news" role="status">Looking for the House.</p>
+      <div class="time"><i id="time"></i></div>
+    </header>
+    <button class="lamp" id="lamp" aria-label="Pull the cord">
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <path d="M100-400V52" stroke="#0c1712" stroke-width="5"/>
+        <circle class="halo" cx="100" cy="138" r="74"/>
+        <circle class="bulb" cx="100" cy="136" r="30"/>
+        <g class="cord"><path d="M142 120v82" stroke="#d9a441" stroke-width="3" stroke-dasharray="1.5 4.5" stroke-linecap="round"/><path d="M142 200c5 6 8 12 8 17a8 8 0 0 1-16 0c0-5 3-11 8-17z" fill="#9b2d2a"/></g>
+        <path d="M84 50h32l6 22H78z" fill="#d9a441"/>
+        <path d="M78 70h44c34 8 56 30 62 62H16c6-32 28-54 62-62z" fill="#1f5b3f"/>
+        <path d="M16 132h168" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/>
+        <path d="M40 116c8-16 20-26 36-32" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <p class="hint" id="hint"></p>
+    <div class="benches">
+      <div class="bench left" id="left"></div><div class="floor">
+        <!-- The mace lies on the table only while the House can sit. -->
+        <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M34 21h108" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/><path d="M62 16v10M98 16v10M134 15v12" stroke="#8f6720" stroke-width="4" stroke-linecap="round"/><path d="M34 9c-9-2-20 1-25 5l4 7-4 7c5 4 16 7 25 5 5-3 7-7 7-12s-2-9-7-12z" fill="#d9a441"/><path d="M27 10c3 7 3 15 0 22M17 11c2 7 2 13 0 20" stroke="#8f6720" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M9 14 4 11m5 17-5 3" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/></svg>
+      </div><div class="bench right" id="right"></div>
+    </div>
+  </section>
+  <aside class="minutes">
+    <h2>Minutes of the House</h2>
+    <ol id="minutes"></ol>
+    <footer id="device"></footer>
+  </aside>
+</main>
+<script type="module" src="chamber.js"></script>
+</body>
+</html>

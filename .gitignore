@@ -1,0 +1,7 @@
+lab/
+private/
+*.img
+*.iso
+*.qcow2
+/lamp-parliament
+.playwright-cli/
