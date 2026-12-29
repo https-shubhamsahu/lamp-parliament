@@ -2,11 +2,11 @@
 
 A light switch that needs a majority.
 
-You press the switch and the lamp stays off, because all you've done is table a motion. Every device in the fleet is a Member of the House. They argue about your motion for 16 seconds, vote, and write the result in the minutes. If the ayes have it, you get light.
+You press the switch. The lamp stays off, because all you've done is table a motion, and every device in the fleet is a Member of the House with an opinion about it. They argue for 16 seconds. Then they vote and write the result in the minutes, and if the ayes have it, you get light.
 
 ![The chamber during a debate](docs/chamber.png)
 
-It runs on 3 or 5 devices with [Admiral](https://admrl.co), and every one of them runs the same compose file. Unplug more than half of them and there's no quorum, so nobody can switch the lamp on or off.
+It runs on 3 or 5 devices with [Admiral](https://admrl.co), all from the same compose file. Unplug more than half of them and there's no quorum. Nobody can switch the lamp on or off after that, including me.
 
 ## The Members
 
@@ -46,7 +46,7 @@ cd lamp-parliament
 admrl build --board rpi     # or x86
 ```
 
-Write the same image to every card or disk and power them on. You don't set anything per device. They find each other, take seats and elect a Speaker, who gets the wig. My three devices (virtual PCs, see Limits) did that 17 seconds after power-on.
+Write the same image to every card or disk and power them on. That's all the setup there is. The devices find each other, take seats and elect a Speaker, who gets the wig; my three (virtual PCs, see Limits) had done all of it 17 seconds after power-on.
 
 Then open any device in a browser, on port 8080:
 
@@ -72,11 +72,11 @@ For five seats, set `SEATS: "5"` before the first start. `DEBATE` changes how lo
 the House may not abolish itself: this amendment is unconstitutional
 ```
 
-Admiral then puts the last version it trusts back, without being asked, while the other two Members keep sitting. It took 3 seconds on my first try and 6 on my second. A new version earns that trust after about 3 minutes, so if you abolish the House right after an update, you land on the version before it.
+Admiral then puts the last version it trusts back, without being asked, while the other two Members keep sitting. It took 3 seconds on my first try and 6 on my second. A new version has to stay up for 3 minutes before Admiral trusts it, so if you abolish the House right after an update, you land on the version before that.
 
 ## How it works
 
-The House is a [Raft](https://raft.github.io) group. The leader is the Speaker, the replicated log is the minutes, and nothing counts until a majority has it on disk. The lamp, the open motion and the last result are all worked out from the minutes, so no two Members can disagree about them.
+The House is a [Raft](https://raft.github.io) group. The leader is the Speaker, the replicated log is the minutes, and nothing counts until a majority has it on disk. The lamp isn't stored anywhere. It's worked out from the minutes, and so are the open motion and the last result, which means two Members who have read the same minutes can't disagree.
 
 | Path | What it does |
 |---|---|
@@ -98,7 +98,7 @@ The consensus test runs 300 sessions with lost, repeated and reordered messages,
 
 - Anyone on your network can press the switch, and Members believe whatever the network tells them. Don't put it on a network you share with strangers.
 - Seats are for life. A device that loses its `papers` volume loses its seat, and there are no by-elections. To start again, delete the volume on every device.
-- I've tested it on three virtual x86 PCs running Admiral, using the `admrl` command. The arm64 image builds and passes `admrl build --check --board rpi`, but I haven't run it on a real Raspberry Pi, and I haven't tried the dashboard route.
+- I've tested it on three virtual x86 PCs running Admiral, using the `admrl` command. `admrl build --board rpi` makes a Raspberry Pi image from this repo, but I haven't started one on a real Pi. I haven't tried the dashboard route either.
 
 ## Credits
 
