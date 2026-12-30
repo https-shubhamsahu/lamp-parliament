@@ -1,7 +1,7 @@
 # The same file runs on every device. Put it on 3 (or 5) devices in one network.
 services:
   member:
-    image: ghcr.io/https-shubhamsahu/lamp-parliament:1.0.0
+    image: ghcr.io/https-shubhamsahu/lamp-parliament:1.0.1
     network_mode: host # members find each other by broadcast
     restart: always
     environment:

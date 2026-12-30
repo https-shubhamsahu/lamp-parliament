@@ -25,7 +25,7 @@ Pressing the switch again during a debate signs the petition. A tie changes noth
 This runs five Members in one container, with an Unplug button under each:
 
 ```sh
-docker run --rm -p 8080:8080 ghcr.io/https-shubhamsahu/lamp-parliament:1.0.0 preview
+docker run --rm -p 8080:8080 ghcr.io/https-shubhamsahu/lamp-parliament:1.0.1 preview
 ```
 
 Open http://localhost:8080 and pull the cord three times. Once isn't enough with five Members: the Electricity Bill wants three signatures before it'll pay for light. When the lamp is on, unplug three Members and try to turn it off.

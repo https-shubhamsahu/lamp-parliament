@@ -15,14 +15,13 @@ import (
 )
 
 // screen draws this device's member on the monitor plugged into it, if there
-// is one. Admiral connects standard input to the monitor's terminal and
-// standard output to the logs, so the terminal is opened again for writing.
+// is one. Standard output goes to the logs, so the terminal is opened for it.
 //
 // It draws once a second even when nothing changed: Admiral clears the
 // terminal and can cut off open files while it hands the screen over.
 func screen(ctx context.Context, n *node.Node) {
 	for ctx.Err() == nil {
-		tty, err := os.OpenFile("/proc/self/fd/0", os.O_WRONLY, 0)
+		tty, err := terminal()
 		if err == nil {
 			for w, h := size(tty); w > 0 && err == nil && ctx.Err() == nil; w, h = size(tty) {
 				v, changed := n.Watch()
@@ -42,6 +41,21 @@ func screen(ctx context.Context, n *node.Node) {
 		case <-time.After(time.Second):
 		}
 	}
+}
+
+// terminal opens the monitor's terminal, or whatever standard input is.
+//
+// Admiral keeps terminal 3 for the app and its own status page on 2, but
+// connects the app to /dev/console. That is the terminal in front at the moment
+// it is opened: still Admiral's when the app is quicker than the switch, and
+// then the monitor stays blank.
+func terminal() (*os.File, error) {
+	if in, _ := os.Readlink("/proc/self/fd/0"); in == "/dev/console" {
+		if f, err := os.OpenFile("/dev/tty3", os.O_WRONLY|syscall.O_NOCTTY, 0); err == nil {
+			return f, nil
+		}
+	}
+	return os.OpenFile("/proc/self/fd/0", os.O_WRONLY, 0)
 }
 
 // size is in characters. It is 0 when f is not a terminal.
